@@ -8,3 +8,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Seed: add the generic structure-only configuration validation core (`weewx_common`) and its unit
   tests, plus the `stop_on_validation_errors` policy helper.
+
+- Add the shared API sentinel `WEEWX_COMMON_API = (1, 0)` with the import-time fail-loudly consumer
+  check, mirroring the mqttcommon pattern.

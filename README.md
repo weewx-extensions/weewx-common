@@ -23,6 +23,9 @@ resolves this repository as its sibling (`WEEWX_COMMON_SRC` overrides the path).
 
 The module exposes:
 
+- `WEEWX_COMMON_API = (1, 0)` — the shared-code API; consumers verify it at import and fail loudly
+  when a stale copy is loaded.
+- `WEEWX_COMMON_VERSION = '0.1.0'`.
 - `ConfigValidator` — reusable structural validator (knobs, hooks, `_check_items`,
   `_validate_sections`, `_validate_unknown_subsection`, `_resolve_reserved_subsection_name`, and
   the `_validate_templated_subsection` / `_validate_nested_templated_subsection` hooks).
