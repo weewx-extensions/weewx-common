@@ -34,13 +34,13 @@ jobs:
       run: |
         . .venv/bin/activate
         mkdir -p results
-        pylint ./bin/user/mqttcommon.py -r n --msg-template="{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}" | tee results/pylint.txt
+        pylint ./bin/user/weewx_common.py -r n --msg-template="{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}" | tee results/pylint.txt
         PYTHONPATH="bin:${PYTHONPATH}" \
           pylint ./bin/user/tests -r n --rcfile .pylintrc-tests --msg-template="{path}:{line}: [{msg_id}({symbol}), {obj}] {msg}" | tee results/pylint-tests.txt
     - name: Lint with flake8
       run: |
         . .venv/bin/activate
-        flake8 ./bin/user/mqttcommon.py | tee results/flake8.txt
+        flake8 ./bin/user/weewx_common.py | tee results/flake8.txt
         flake8 ./bin/user/tests | tee results/flake8-tests.txt
     - name: Tests and coverage
       run: |
@@ -72,7 +72,7 @@ jobs:
       continue-on-error: true
       run: |
         . .venv/bin/activate
-        pylint ./bin/user/mqttcommon.py -r n
+        pylint ./bin/user/weewx_common.py -r n
     - name: Tests
       run: |
         . .venv/bin/activate
