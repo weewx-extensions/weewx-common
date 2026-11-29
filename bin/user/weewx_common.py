@@ -16,7 +16,7 @@ and any extension-specific hooks.
 WEEWX_COMMON_VERSION = '0.1.0'
 
 
-class ConfigValidator():
+class ConfigValidator():  # pylint: disable=too-few-public-methods
     """ Reusable structural configuration validator. """
 
     # Structural knobs; subclasses override. None means "this extension has no such section".
