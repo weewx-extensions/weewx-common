@@ -263,14 +263,13 @@ See the extension documentation for more information.
         cls.add_parsers(parser)
         return parser
 
-    def __init__(self, parser, options, *, section=None, config_spec=None, default_config=None, validate_section=None, post_update=None):
+    def __init__(self, parser, options, *, section=None, config_spec=None, default_config=None, validate_section=None):
         self.parser = parser
         self.options = options
         self.section = section
         self.config_spec = config_spec
         self.default_config = default_config
         self.validate_section = validate_section
-        self.post_update = post_update
 
         self.action = None
         self.enable = None
