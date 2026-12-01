@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   an extension can use `--config` or `--conf`.
 - `--print-configspec` writes the registered spec and `--create-example` the example; `--enable`
   works without a subcommand type.
+- A missing configuration section is reported by the configurator instead of raising `KeyError`.
 - Bump the shared API sentinel to `WEEWX_COMMON_API = (1, 2)`.
 
 ## [0.1.0]
