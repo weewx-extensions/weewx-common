@@ -187,6 +187,17 @@ class TestConfigurator(unittest.TestCase):
         self.assertEqual(configurator.run(), 0)
         self.assertTrue(os.path.exists(example_path))
 
+    def test_a_local_conf_flag_name_still_binds_the_shared_attribute(self):
+        parser = argparse.ArgumentParser()
+        Configurator.add_common_options(parser, conf_option='--config', conf_required=False)
+        conf_path = self._write('weewx.conf', '[FakeSection]\n    keep = me\n')
+        options = parser.parse_args(['--config', conf_path, '--validate'])
+
+        self.assertEqual(options.conf, conf_path)
+        configurator = self._build(options)
+
+        self.assertEqual(configurator.run(options, out=io.StringIO()), 0)
+
     def test_validate_is_clean(self):
         options = FakeOptions(validate=True, conf=self._write('weewx.conf', '[FakeSection]\n    keep = me\n'))
 

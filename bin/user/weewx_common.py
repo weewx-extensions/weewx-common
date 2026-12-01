@@ -206,7 +206,9 @@ See the extension documentation for more information.
         extension, for the service subcommand that takes it.
         """
         configure_group = parser.add_mutually_exclusive_group(required=False)
-        parser.add_argument(conf_option, required=conf_required, help="The WeeWX configuration file. Typically weewx.conf.")
+        # The flag name is the extension's choice; the namespace attribute stays 'conf', which is
+        # what the shared actions read.
+        parser.add_argument(conf_option, dest='conf', required=conf_required, help="The WeeWX configuration file. Typically weewx.conf.")
 
         configure_group.add_argument("--add-from",
                                      help="The configuration that will add to (but not update existing settings) the existing configuration.")
