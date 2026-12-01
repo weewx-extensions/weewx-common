@@ -31,7 +31,7 @@ WEEWX_COMMON_VERSION = '0.2.0'
 
 # Bump when adding shared code consumers must have; each verifies it at import,
 # so a stale copy fails loudly.
-WEEWX_COMMON_API = (1, 1)
+WEEWX_COMMON_API = (1, 2)
 
 
 class ConfigValidator():  # pylint: disable=too-few-public-methods

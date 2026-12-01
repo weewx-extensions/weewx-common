@@ -32,7 +32,7 @@ only place that code is edited.
 ## API
 
 - `WEEWX_COMMON_VERSION = '0.2.0'`.
-- `WEEWX_COMMON_API = (1, 1)` — bump when shared code consumers must have; each verifies it at import,
+- `WEEWX_COMMON_API = (1, 2)` — bump when shared code consumers must have; each verifies it at import,
   so a stale copy fails loudly.
 - `ConfigValidator`, `validate_config`, `apply_stop_on_validation_errors`, `Configurator`.
 
