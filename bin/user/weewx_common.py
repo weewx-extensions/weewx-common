@@ -284,11 +284,10 @@ See the extension documentation for more information.
 
         # An extension's parser may not define every optional flag (a create-example-only parser,
         # for one), so only check the options that are present.
-        if getattr(options, 'type', None):
-            self._check_mutually_exclusive_options(getattr(options, 'output', None), 'output', options, parser)
-            if getattr(options, 'type', None) == 'service' and getattr(options, 'enable', None) is not None:
-                self._check_mutually_exclusive_options(options.enable, 'enable', options, parser)
-            self._check_mutually_exclusive_options(getattr(options, 'no_backup', False), 'no-backup', options, parser)
+        self._check_mutually_exclusive_options(getattr(options, 'output', None), 'output', options, parser)
+        self._check_mutually_exclusive_options(getattr(options, 'no_backup', False), 'no-backup', options, parser)
+        if getattr(options, 'enable', None) is not None:
+            self._check_mutually_exclusive_options(options.enable, 'enable', options, parser)
 
         self.no_backup = bool(getattr(options, 'no_backup', False))
 
@@ -318,10 +317,11 @@ See the extension documentation for more information.
             self.action = '--create-example'
             self.config_output_path = os.path.abspath(options.create_example)
 
-        if getattr(options, 'type', None) and getattr(options, 'enable', None) is not None:
+        # --enable belongs to the extension's service, whether or not it is a subcommand type.
+        if getattr(options, 'enable', None) is not None:
             self.enable = weeutil_to_bool(options.enable)
-            if self.config_output_path is None:
-                self.config_output_path = os.path.abspath(options.conf)
+            if self.config_output_path is None and conf_path:
+                self.config_output_path = os.path.abspath(conf_path)
 
         if getattr(options, 'output', None):
             self.config_output_path = os.path.abspath(options.output)

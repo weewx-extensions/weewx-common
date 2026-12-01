@@ -198,6 +198,18 @@ class TestConfigurator(unittest.TestCase):
 
         self.assertEqual(configurator.run(options, out=io.StringIO()), 0)
 
+    def test_enable_without_a_type_subcommand(self):
+        parser = argparse.ArgumentParser()
+        Configurator.add_common_options(parser, enable_option=True)
+        conf_path = self._write('weewx.conf', '[FakeSection]\n    keep = me\n')
+        options = parser.parse_args(['--conf', conf_path, '--enable', 'false'])
+
+        configurator = self._build(options)
+
+        self.assertEqual(configurator.run(options), 0)
+        written = configobj.ConfigObj(conf_path, encoding='utf-8')
+        self.assertEqual(written['FakeSection']['enable'], 'False')
+
     def test_validate_is_clean(self):
         options = FakeOptions(validate=True, conf=self._write('weewx.conf', '[FakeSection]\n    keep = me\n'))
 
